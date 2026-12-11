@@ -1,0 +1,25 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "[0-9]*.[0-9]*.[0-9]*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    uses: arkavo-org/release-workflows/.github/workflows/unbound-release.yml@fe457d8043d459423a39b1d4ed988f0c2c4113ca
+    with:
+      release_name: arkavo-unbound
+      binary_name: arkavo-unbound
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
