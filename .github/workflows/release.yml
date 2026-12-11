@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   release:
-    uses: arkavo-org/release-workflows/.github/workflows/unbound-release.yml@fe457d8043d459423a39b1d4ed988f0c2c4113ca
+    uses: arkavo-org/release-workflows/.github/workflows/unbound-release.yml@17704a6990e61a0610c67eecb46b63c3dcc2036a
     with:
       release_name: arkavo-unbound
       binary_name: arkavo-unbound
